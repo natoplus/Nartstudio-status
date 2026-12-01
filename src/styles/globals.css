@@ -263,3 +263,28 @@ a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
     transition-duration: .01ms !important;
   }
 }
+
+.status-label-operational i,
+.service-state-up { color: #a7f3c0; }
+.status-label-operational i { background: #a7f3c0; box-shadow: 0 0 0 4px rgba(167, 243, 192, .13); }
+.status-label-disruption i,
+.service-state-down { color: #ff8291; }
+.status-label-disruption i { background: #ff657a; box-shadow: 0 0 0 4px rgba(255, 101, 122, .14); }
+.status-label-partial i,
+.service-state-paused,
+.service-state-checking,
+.service-state-not-monitored { color: #e8bd78; }
+.status-label-partial i { background: #e8bd78; box-shadow: 0 0 0 4px rgba(232, 189, 120, .13); }
+.status-label-unavailable i,
+.service-state-unknown { color: #c6b0d7; }
+.status-label-unavailable i { background: #c6b0d7; box-shadow: 0 0 0 4px rgba(198, 176, 215, .13); }
+.service-state { font-family: 'DM Mono', monospace; font-size: .53rem; font-weight: 400; }
+.last-checked { margin: 14px 0 0; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .51rem; letter-spacing: .04em; }
+.incident-state-active { border-color: rgba(255, 101, 122, .32); }
+.incident-state-active .incident-icon { border-color: #ff657a; color: #ff8291; }
+.incident-list { margin-top: 15px; }
+.incident-item { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.incident-item h3 { margin: 0; font-size: .9rem; }
+.incident-item p { margin: 5px 0; color: var(--secondary); font-size: .72rem; }
+.incident-item time { color: var(--muted); font-family: 'DM Mono', monospace; font-size: .51rem; }
+.setup-warning-disruption { border-left-color: #ff657a; }
