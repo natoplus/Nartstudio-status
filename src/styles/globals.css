@@ -288,3 +288,30 @@ a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 .incident-item p { margin: 5px 0; color: var(--secondary); font-size: .72rem; }
 .incident-item time { color: var(--muted); font-family: 'DM Mono', monospace; font-size: .51rem; }
 .setup-warning-disruption { border-left-color: #ff657a; }
+.operations-meter {
+  margin: 22px 0 4px; padding: 18px 17px 14px;
+  border: 1px solid rgba(167, 243, 192, .13); border-radius: 14px;
+  background: rgba(0, 0, 0, .17);
+}
+.operations-meter-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.operations-meter-heading .eyebrow { margin-bottom: 3px; }
+.operations-meter-heading h2 { margin: 0; font-size: .88rem; }
+.operations-meter-count { margin: 0; color: var(--secondary); font-family: 'DM Mono', monospace; font-size: .56rem; }
+.operations-meter-count strong { color: var(--mint); font-size: 1.05rem; }
+.operations-meter-svg { width: 100%; height: auto; margin-top: 11px; display: block; overflow: visible; }
+.meter-baseline { stroke: rgba(255, 255, 255, .16); stroke-width: 1; }
+.meter-bar { transition: opacity .2s, height .2s, y .2s; }
+.meter-bar-not-monitored, .meter-bar-unknown { opacity: .58; }
+.operations-meter-scale { display: flex; justify-content: space-between; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .48rem; }
+.operations-meter-legend { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.operations-meter-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-size: .55rem; }
+.operations-meter-legend i { width: 7px; height: 7px; display: inline-block; border-radius: 2px; }
+.operations-meter-legend b { color: var(--text); font-family: 'DM Mono', monospace; font-size: .53rem; font-weight: 500; }
+.meter-legend-up { background: #a7f3c0; }
+.meter-legend-down { background: #ff657a; }
+.meter-legend-awaiting { background: #e8bd78; }
+.meter-legend-pending { background: #77717f; }
+@media (max-width: 520px) {
+  .operations-meter { padding: 15px 12px 12px; }
+  .operations-meter-legend { gap: 10px 14px; }
+}

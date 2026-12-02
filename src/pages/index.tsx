@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import type { GetServerSideProps } from 'next'
+import OperationsMeter from '../components/OperationsMeter'
 import SiteLayout from '../components/SiteLayout'
 import { monitoredServices } from '../lib/systems'
 import {
@@ -61,6 +62,7 @@ export default function StatusHome({ snapshot }: Props) {
       <section className="status-panel">
         <div className="panel-heading"><div><p className="eyebrow">SERVICE REGISTER</p><h2>{panelTitle}</h2></div><span>{panelTag}</span></div>
         <p className="panel-note">{description}</p>
+        <OperationsMeter snapshot={snapshot} />
         <div className="system-list">{monitoredServices.slice(0, 5).map((system, index) => {
           const state = snapshot.services[system.id]?.state ?? 'not-monitored'
           return <div className="system-row" key={system.id}>
