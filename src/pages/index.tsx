@@ -51,13 +51,23 @@ export default function StatusHome({ snapshot }: Props) {
 
   return <SiteLayout><Head><title>Nartstudio Status | Service availability</title><meta name="description" content="Current availability for Nartstudio ecosystem websites, powered by external uptime monitoring." /></Head>
     <main id="main-content" className="status-main">
-      <section className="hero">
-        <p className="eyebrow"><span /> NARTSTUDIO / SERVICE INFORMATION</p>
-        <div className={`status-label status-label-${overallState}`}><i aria-hidden="true" /> {statusLabel}</div>
-        <h1>Visibility before<br /><em>assumptions.</em></h1>
-        <p className="lede">{description}</p>
-        <div className="hero-actions"><Link className="button-primary" href="/systems">Systems in scope <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/incidents">Incident information</Link></div>
-        <div className="status-art"><img src="/signal-art.svg" alt="" /><span>{snapshot.checkedAt && snapshot.providerAvailable ? `EXTERNAL CHECKS / UPDATED ${new Date(snapshot.checkedAt).toISOString().slice(11, 16)} UTC` : 'ILLUSTRATIVE SIGNAL / NO LIVE SERVICE DATA'}</span></div>
+      <section className={`hero hero-${overallState}`}>
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> NARTSTUDIO / SERVICE INFORMATION</p>
+          <div className={`status-label status-label-${overallState}`}><i aria-hidden="true" /> {statusLabel}</div>
+          <h1>Visibility<br />before <em>assumptions.</em></h1>
+          <p className="lede">{description}</p>
+          <div className="hero-actions"><Link className="button-primary" href="/systems">Systems in scope <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/incidents">Incident information</Link></div>
+        </div>
+        <aside className="hero-visual" aria-label="Nartstudio ecosystem service overview">
+          <div className="hero-visual-top"><span>NETWORK / 01</span><span>ECOSYSTEM STATUS</span></div>
+          <span className="hero-visual-index" aria-hidden="true">01</span>
+          <div className="status-art"><img src="/signal-art.svg" alt="" /><span>{snapshot.checkedAt && snapshot.providerAvailable ? `EXTERNAL CHECKS / UPDATED ${new Date(snapshot.checkedAt).toISOString().slice(11, 16)} UTC` : 'ILLUSTRATIVE SIGNAL / NO LIVE SERVICE DATA'}</span></div>
+          <div className="hero-visual-bottom">
+            <span>MONITORING STATE</span>
+            <strong><i aria-hidden="true" />{statusLabel}</strong>
+          </div>
+        </aside>
       </section>
       <section className="status-panel">
         <div className="panel-heading"><div><p className="eyebrow">SERVICE REGISTER</p><h2>{panelTitle}</h2></div><span>{panelTag}</span></div>
